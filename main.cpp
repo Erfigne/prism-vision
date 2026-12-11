@@ -123,11 +123,11 @@ class $modify(PVPauseLayer, PauseLayer) {
             menu->addChild(btn);
             menu->updateLayout();
         } else {
-            auto menu = CCMenu::create();
-            menu->setID("prism-vision-menu"_spr);
-            menu->setPosition({32.f, 32.f});
-            menu->addChild(btn);
-            this->addChild(menu, 10);
+            auto ownMenu = CCMenu::create();
+            ownMenu->setID("prism-vision-menu"_spr);
+            ownMenu->setPosition({32.f, 32.f});
+            ownMenu->addChild(btn);
+            this->addChild(ownMenu, 10);
         }
     }
 

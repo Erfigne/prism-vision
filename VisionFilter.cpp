@@ -196,5 +196,5 @@ void VisionFilter::reset() {
     }
     m_target = nullptr;
     m_output = nullptr;
-    m_targetSize = {0, 0};
+    m_targetSize = CCSizeMake(0.f, 0.f);
 }
