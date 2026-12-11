@@ -1,0 +1,48 @@
+name: Build Prism Vision
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Windows
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unpack source bundle
+        shell: bash
+        run: |
+          if [ -f bundle.txz ]; then
+            python -c "import tarfile; tarfile.open('bundle.txz').extractall('.')"
+            rm bundle.txz
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack source bundle"
+            git push
+          fi
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: given
+          bindings-ref: b655cf6a60037c82001a790c6871f69cbce4a784
+          configure-args: -DSKIP_BUILDING_CODEGEN=OFF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prism Vision (Windows)
+          path: ${{ steps.build.outputs.build-output }}
