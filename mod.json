@@ -1,0 +1,185 @@
+{
+	"geode": "5.11.2",
+	"gd": {
+		"win": "2.2081"
+	},
+	"id": "erfigne.prism-vision",
+	"name": "Prism Vision",
+	"version": "v1.0.0",
+	"developer": "Erfigne",
+	"description": "Mejora la imagen de los niveles: brillo, gamma, contraste, nitidez y modo auto para niveles oscuros. Incluye Modo Pro de rendimiento.",
+	"tags": [
+		"enhancement",
+		"performance",
+		"utility",
+		"customization"
+	],
+	"settings": {
+		"title-vision": {
+			"type": "title",
+			"name": "Mejora visual",
+			"description": "Filtro de imagen que se aplica encima del nivel mientras juegas."
+		},
+		"vision-enabled": {
+			"type": "bool",
+			"name": "Activar mejora visual",
+			"description": "Enciende o apaga todo el filtro de imagen.",
+			"default": true
+		},
+		"preset": {
+			"type": "string",
+			"name": "Preset",
+			"description": "<cy>Personalizado</c> usa los valores de abajo. Los demas ignoran los deslizadores.",
+			"default": "Personalizado",
+			"one-of": [
+				"Personalizado",
+				"Niveles oscuros",
+				"Vivido",
+				"Nitido",
+				"Suave"
+			]
+		},
+		"brightness": {
+			"type": "float",
+			"name": "Brillo",
+			"description": "Multiplica el brillo de toda la imagen. 1.00 = original.",
+			"default": 1.1,
+			"min": 0.5,
+			"max": 2,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 0.05,
+				"slider-step": 0.01,
+				"input": true
+			}
+		},
+		"gamma": {
+			"type": "float",
+			"name": "Gamma",
+			"description": "Por encima de 1 aclara las zonas oscuras sin quemar las claras. Lo mejor para niveles oscuros.",
+			"default": 1.15,
+			"min": 0.5,
+			"max": 2.5,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 0.05,
+				"slider-step": 0.01,
+				"input": true
+			}
+		},
+		"shadow-lift": {
+			"type": "float",
+			"name": "Levantar sombras",
+			"description": "Saca detalle de los negros (bloques oscuros sobre fondo oscuro).",
+			"default": 0.15,
+			"min": 0,
+			"max": 1,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 0.05,
+				"slider-step": 0.01,
+				"input": true
+			}
+		},
+		"contrast": {
+			"type": "float",
+			"name": "Contraste",
+			"default": 1.05,
+			"min": 0.5,
+			"max": 1.8,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 0.05,
+				"slider-step": 0.01,
+				"input": true
+			}
+		},
+		"saturation": {
+			"type": "float",
+			"name": "Saturacion",
+			"description": "0 = blanco y negro, 1 = original.",
+			"default": 1.1,
+			"min": 0,
+			"max": 2,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 0.05,
+				"slider-step": 0.01,
+				"input": true
+			}
+		},
+		"sharpen": {
+			"type": "float",
+			"name": "Nitidez",
+			"description": "Marca mejor los bordes de bloques, pinchos y del icono.",
+			"default": 0.25,
+			"min": 0,
+			"max": 1,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 0.05,
+				"slider-step": 0.01,
+				"input": true
+			}
+		},
+		"auto-dark": {
+			"type": "bool",
+			"name": "Auto niveles oscuros",
+			"description": "Detecta cuando el fondo del nivel es oscuro y aclara la imagen automaticamente, con transicion suave.",
+			"default": true
+		},
+		"auto-strength": {
+			"type": "float",
+			"name": "Fuerza del auto",
+			"default": 0.6,
+			"min": 0,
+			"max": 1,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"arrow-step": 0.05,
+				"slider-step": 0.01,
+				"input": true
+			}
+		},
+		"title-pro": {
+			"type": "title",
+			"name": "Modo Pro",
+			"description": "Quita distracciones y carga grafica para jugar mejor. Solo es visual: no cambia la jugabilidad ni cuenta como hack."
+		},
+		"pro-mode": {
+			"type": "bool",
+			"name": "Modo Pro (rendimiento)",
+			"description": "Interruptor general. Desactivalo para apagar todas las optimizaciones de abajo de golpe.",
+			"default": true
+		},
+		"hide-particles": {
+			"type": "bool",
+			"name": "Ocultar particulas",
+			"description": "No dibuja particulas en el nivel: menos lag y pantalla mas limpia.",
+			"default": true
+		},
+		"no-shake": {
+			"type": "bool",
+			"name": "Sin temblor de camara",
+			"description": "Quita los shakes de los triggers para no perder de vista el icono.",
+			"default": true
+		},
+		"title-misc": {
+			"type": "title",
+			"name": "Otros"
+		},
+		"pause-button": {
+			"type": "bool",
+			"name": "Boton en el menu de pausa",
+			"description": "Anade un boton al menu de pausa para abrir estos ajustes sin salir del nivel.",
+			"default": true
+		}
+	}
+}
